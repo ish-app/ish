@@ -3,11 +3,13 @@
 
 static int __user_read_task(struct task *task, addr_t addr, void *buf, size_t count) {
     char *cbuf = (char *) buf;
-    addr_t p = addr;
-    while (p < addr + count) {
-        addr_t chunk_end = (PAGE(p) + 1) << PAGE_BITS;
-        if (chunk_end > addr + count)
-            chunk_end = addr + count;
+    if (count > (uint64_t) UINT32_MAX + 1 - addr)
+        return 1;
+    uint64_t end = (uint64_t) addr + count;
+    for (uint64_t p = addr; p < end;) {
+        uint64_t chunk_end = ((p >> PAGE_BITS) + 1) << PAGE_BITS;
+        if (chunk_end > end)
+            chunk_end = end;
         const char *ptr = mem_ptr(task->mem, p, MEM_READ);
         if (ptr == NULL)
             return 1;
@@ -19,11 +21,13 @@ static int __user_read_task(struct task *task, addr_t addr, void *buf, size_t co
 
 static int __user_write_task(struct task *task, addr_t addr, const void *buf, size_t count, bool ptrace) {
     const char *cbuf = (const char *) buf;
-    addr_t p = addr;
-    while (p < addr + count) {
-        addr_t chunk_end = (PAGE(p) + 1) << PAGE_BITS;
-        if (chunk_end > addr + count)
-            chunk_end = addr + count;
+    if (count > (uint64_t) UINT32_MAX + 1 - addr)
+        return 1;
+    uint64_t end = (uint64_t) addr + count;
+    for (uint64_t p = addr; p < end;) {
+        uint64_t chunk_end = ((p >> PAGE_BITS) + 1) << PAGE_BITS;
+        if (chunk_end > end)
+            chunk_end = end;
         char *ptr = mem_ptr(task->mem, p, ptrace ? MEM_WRITE_PTRACE : MEM_WRITE);
         if (ptr == NULL)
             return 1;
