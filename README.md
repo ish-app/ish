@@ -23,6 +23,9 @@ For the current status of the project, check the issues tab, and the commit logs
 
 # Hacking
 
+> [!NOTE]  
+> iSH is still under active development but currently not taking external contributions. [Issues](https://github.com/ish-app/ish/issues) and [discussions](https://github.com/ish-app/ish/discussions) will still remain open (as well as other channels for feedback, such as our Discord server), but for the time being pull requests will not be accepted as we focus on core project priorities. Forks are welcome as always, provided they comply with the terms of iSH's [license](https://github.com/ish-app/ish/blob/master/LICENSE.md).
+
 This project has a git submodule, make sure to clone with `--recurse-submodules` or run `git submodule update --init` after cloning.
 
 You'll need these things to build the project:
